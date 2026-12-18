@@ -8,4 +8,4 @@ NODE_PATH=/tmp/fp-build/node_modules npx esbuild $R/src/main.jsx --bundle --mini
 npx tailwindcss -c tw.config.js -i $R/src/app.css -o $R/assets/app.css --minify   # tw.config.js = src/tailwind.config.js with an absolute content path
 ```
 
-To add the treatment room renders: put them in `img/rooms/` (room1-before.jpg, room1-after.jpg, room2-..., room3-after1/after2, room4-...), 1600x900, then remove `pending: true` for that room in `src/data.jsx`.
+Room renders live in `img/rooms/` (roomN-before.jpg, roomN-after.jpg, 1600x900, afters captioned "AI render · design proposal"). Add a room by adding an item in `src/data.jsx`. Treatment rooms and cocoons show only the furniture and finishes list; only the entrance has a plan.
