@@ -1,6 +1,6 @@
 import { createRoot } from "react-dom/client";
 import { useEffect, useState } from "react";
-import { motion, AnimatePresence, useReducedMotion } from "motion/react";
+import { motion, AnimatePresence } from "motion/react";
 import AnimatedTabs from "./ui/animated-tabs";
 import { BeforeAfterCard } from "./ui/before-after-card";
 import HoverExpand from "./ui/hover-expand";
@@ -62,65 +62,17 @@ function EntrancePlan({ item, hot, setHot }) {
   );
 }
 
-/* ---------- Floor plan with the active room ---------- */
-function WherePlan({ plan, items, active, onPick }) {
-  const reduce = useReducedMotion();
-  return (
-    <figure className="m-0">
-      <div className="relative overflow-hidden rounded-2xl border border-border bg-[#e9e6e1]">
-        <img src={plan.src} alt={plan.alt} className="block h-auto w-full" draggable={false} />
-        {items.map((it) => {
-          const on = it.id === active.id;
-          return (
-            <button key={it.id} type="button" onClick={() => onPick(it.id)} aria-label={`Show ${it.title}`} aria-current={on}
-              className="absolute grid size-9 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand sm:size-11"
-              style={{ left: `${it.marker.x}%`, top: `${it.marker.y}%` }}>
-              {on && !reduce && (
-                <motion.span aria-hidden className="absolute inset-0 rounded-full border-[3px] border-brand"
-                  initial={{ scale: 0.7, opacity: 1 }} animate={{ scale: 1.6, opacity: 0 }} transition={{ duration: 1.4, repeat: Infinity, ease: "easeOut" }} />
-              )}
-              <span aria-hidden className={cn("size-7 rounded-full border-[3px] sm:size-9 transition-colors", on ? "border-brand bg-brand/25" : "border-transparent")} />
-            </button>
-          );
-        })}
-      </div>
-      <figcaption className="mt-2 text-[13px] text-muted-foreground">Tap a number on the plan to jump to that room. Plan: K-Club wellness concept design, machine locations.</figcaption>
-    </figure>
-  );
-}
-
-/* ---------- Equipment ---------- */
+/* ---------- Furniture and finishes ---------- */
 function Equipment({ item }) {
   return (
-    <div className="mt-8">
-      <h3 className="m-0 mb-3 text-[13px] font-bold uppercase tracking-[0.12em] text-muted-foreground">Equipment</h3>
-      <div className="grid gap-4 md:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)] md:items-start">
-        {item.equipment.map((eq) => (
-          <article key={eq.name} className="group overflow-hidden rounded-2xl border border-border bg-muted">
-            <div className="aspect-[4/3] overflow-hidden bg-white">
-              <img src={eq.img} alt={eq.name} loading="lazy" className="h-full w-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.04]" />
-            </div>
-            <div className="p-4">
-              <p className="m-0 text-[12px] font-semibold uppercase tracking-[0.12em] text-brand">Machine · {eq.maker}</p>
-              <h4 className="m-0 mt-1 text-[20px] font-extrabold leading-tight">{eq.name}</h4>
-              <p className="m-0 mt-2 text-[15px] text-muted-foreground">{eq.what}</p>
-              <p className="m-0 mt-3 text-[12px] text-muted-foreground">Source:{" "}
-                {eq.src[1] ? <a href={eq.src[1]} target="_blank" rel="noopener noreferrer" className="text-foreground underline decoration-border underline-offset-2 hover:decoration-brand">{eq.src[0]}</a> : eq.src[0]}
-              </p>
-            </div>
-          </article>
+    <div className="mt-6 rounded-2xl border border-border bg-muted p-4">
+      <h3 className="m-0 text-[12px] font-bold uppercase tracking-[0.12em] text-brand">Furniture and finishes</h3>
+      <ul className="m-0 mt-3 flex list-none flex-wrap gap-2 p-0">
+        {item.fitout.map((f, i) => (
+          <motion.li key={f} initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.03 * i, duration: 0.25 }}
+            className="rounded-full border border-border bg-background px-3 py-1.5 text-[14px]">{f}</motion.li>
         ))}
-        <div className="rounded-2xl border border-border bg-muted p-4">
-          <p className="m-0 text-[12px] font-semibold uppercase tracking-[0.12em] text-brand">Furniture and finishes</p>
-          <ul className="m-0 mt-3 flex list-none flex-wrap gap-2 p-0">
-            {item.fitout.map((f, i) => (
-              <motion.li key={f} initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.04 * i, duration: 0.25 }}
-                className="rounded-full border border-border bg-background px-3 py-1.5 text-[14px]">{f}</motion.li>
-            ))}
-          </ul>
-          <p className="m-0 mt-4 text-[13px] text-muted-foreground">As seen in the render. Quantities and suppliers to confirm.</p>
-        </div>
-      </div>
+      </ul>
     </div>
   );
 }
@@ -180,7 +132,7 @@ function App() {
       <header className="mb-6">
         <p className="m-0 text-[14px] font-semibold text-brand">K-Club Ubud · Wellness fit-out</p>
         <h1 className="m-0 mt-1 text-[clamp(30px,5vw,48px)] font-extrabold leading-[1.05]">Before and after, space by space</h1>
-        <p className="m-0 mt-3 max-w-[660px] text-[16px] text-muted-foreground">Pick a space, then a room. Drag the slider to compare the space today with the proposal. Each room lists the machine and the furniture it needs.</p>
+        <p className="m-0 mt-3 max-w-[660px] text-[16px] text-muted-foreground">Pick a space, then a room. Drag the slider to compare the space today with the proposal. Each room lists the furniture and finishes it needs.</p>
       </header>
 
       <nav aria-label="Spaces" className="sticky top-0 z-40 -mx-4 bg-background/90 px-4 pb-3 pt-3 backdrop-blur">
@@ -238,13 +190,8 @@ function App() {
             </>
           ) : (
             <>
-              <div className="mt-7 grid gap-6 md:grid-cols-[minmax(0,1fr)_minmax(0,1.15fr)] md:items-start">
-                <div>
-                  <h2 className="m-0 text-[28px] font-extrabold leading-tight">{item.title}</h2>
-                  <p className="m-0 mt-2 text-muted-foreground">{item.text}</p>
-                </div>
-                <WherePlan plan={sec.plan} items={sec.items} active={item} onPick={(i) => go(secId, i)} />
-              </div>
+              <h2 className="m-0 mt-7 text-[28px] font-extrabold leading-tight">{item.title}</h2>
+              <p className="m-0 mt-2 max-w-[720px] text-muted-foreground">{item.text}</p>
               <Equipment item={item} />
             </>
           )}
@@ -252,7 +199,7 @@ function App() {
       </AnimatePresence>
 
       <footer className="mt-14 border-t border-border pt-5 text-[13px] text-muted-foreground">
-        AI renders made for this proposal; they show intent, not final finishes. Machine names follow the K-Club wellness machine list and the Level 3 and Level 4 machine location plans. Final models and suppliers to confirm before ordering.
+        AI renders made for this proposal. They show intent, not final finishes. Final furniture, models and suppliers to confirm before ordering.
       </footer>
     </main>
   );

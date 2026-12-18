@@ -8,39 +8,6 @@ export function Arc({ cx, cy, r, a1, a2 }) {
   return (<><path d={d} fill="none" stroke="#b07a4f" strokeWidth={0.85 * M} strokeLinecap="round" /><path d={d} fill="none" stroke="#e8d3b5" strokeWidth={0.5 * M} strokeLinecap="round" /></>);
 }
 
-const EQ = {
-  janus: {
-    name: "PIE Janus Pro Sunlike", maker: "PIE, Korea", img: "img/eq/janus.jpg",
-    what: "Skin analyser. It photographs the face under SunLike and UV light and maps pores, wrinkles, pigmentation, elasticity and sebum.",
-    src: ["pie.co.kr", "https://www.pie.co.kr/eng/product/sunlike.php"],
-  },
-  neoskin: {
-    name: "Ulfine NeoSkin", maker: "HIFU, RF, ultrasonic", img: "img/eq/neoskin.jpg",
-    what: "Face platform with HIFU, RF and ultrasonic handpieces, for lifting and firming treatments. Comes with HIFU cartridges rated for 200,000 shots.",
-    src: ["K-Club machine list", null],
-  },
-  bodysculpt: {
-    name: "VA Body Sculpt", maker: "Vacu Activ", img: "img/eq/bodysculpt.jpg",
-    what: "Body contouring machine. HIFEM handpieces make the muscles contract and RF pads warm the skin. Used on the waist, belly, buttocks, arms and thighs.",
-    src: ["vacuactiv.com", "https://vacuactiv.com/products/fitness-devices/va-body-sculpt/"],
-  },
-  rsona: {
-    name: "R-Sona Beauty", maker: "Q.sona", img: "img/eq/rsona.jpg",
-    what: "Face treatment in three steps: 4 MHz bipolar RF with a low frequency massage, ultrasonic infusion of the serum, then 3, 10 and 17 MHz ultrasound with cooling.",
-    src: ["R-Sona treatment guide", null],
-  },
-  pemf: {
-    name: "PEMF bed", maker: "Vacu Activ", img: "img/eq/pemf.jpg",
-    what: "Lounger that combines a pulsed electromagnetic field (PEMF) with sound vibration, far infrared heat and red light. Sessions for relaxation, sleep and muscle recovery.",
-    src: ["vacuactiv.com", "https://vacuactiv.com/products/wellness-spa-devices/pemf-bed/"],
-  },
-  redcouch: {
-    name: "Red Couch 360", maker: "Vacu Activ", img: "img/eq/redcouch.jpg",
-    what: "Full body red light couch: 660 nm red and 850 nm near infrared LEDs, with adjustable warmth. A session lasts about 30 minutes.",
-    src: ["vacuactiv.com", "https://vacuactiv.com/products/wellness-spa-devices/red-couch-360/"],
-  },
-};
-
 const BENCH_VARIANTS = [
   ["a-alt1", "Version 2", "Same bench, central bench seat and podium"],
   ["a-alt7", "Long curve", "Long terrazzo curve, ochre cushions, brass tables"],
@@ -99,56 +66,49 @@ export const SECTIONS = [
   },
   {
     id: "treatment", badge: "2", label: "Treatment rooms", sub: "Level 3",
-    intro: "Four rooms on Level 3. Room 1 is the doctor's consultation room. Rooms 2 to 4 share mobile machines, so each can host any of them; the renders show one machine per room.",
+    intro: "Four rooms on Level 3. Room 1 is the doctor's consultation room. Rooms 2 to 4 share mobile machines.",
     ratio: "aspect-[16/9]",
-    plan: { src: "img/plan/level3.jpg", alt: "Level 3 plan with the four treatment rooms numbered 01 to 04" },
     items: [
       {
         id: "room1", badge: "1", label: "Consultation", title: "Room 1 · Doctor consultation",
-        text: "The doctor's consultation room. A desk with two chairs, wall shelves, and the skin analyser against the wall.",
-        pending: true, before: "img/rooms/room1-before.jpg", versions: [["img/rooms/room1-after.jpg", "Proposal"]],
+        text: "The doctor's consultation room. A stone desk with a chair for the doctor and two armchairs for the guest, the skin analyser on a wood plinth, a screen on the wall and open shelves.",
+        before: "img/rooms/room1-before.jpg", versions: [["img/rooms/room1-after.jpg", "Proposal"]],
         marker: { x: 7.6, y: 50, n: "01" },
-        equipment: [EQ.janus],
-        fitout: ["Consultation desk", "2 armchairs", "Wall shelves", "Screen on the wall", "Plants"],
+        fitout: ["Stone desk", "Leather desk chair", "2 sage armchairs", "Fluted wood plinth for the analyser", "Wall screen", "Open shelves with decor", "Alabaster table lamp", "Relief art panel"],
       },
       {
         id: "room2", badge: "2", label: "NeoSkin", title: "Room 2 · Face treatments",
-        text: "A face treatment room built around one reclining treatment bed, with the NeoSkin cart beside it and a sculpted wall panel behind.",
-        pending: true, before: "img/rooms/room2-before.jpg", versions: [["img/rooms/room2-after.jpg", "Proposal"]],
+        text: "A face treatment room: a sculpted lounger in the middle, the NeoSkin on a wood trolley beside it, an armchair on a round rug, and the stone basin kept in its corner.",
+        before: "img/rooms/room2-before.jpg", versions: [["img/rooms/room2-after.jpg", "Proposal"]],
         marker: { x: 16.4, y: 48.1, n: "02" },
-        equipment: [EQ.neoskin],
-        fitout: ["Reclining treatment bed", "Side armchair", "Wall shelves", "Sculpted wall panel", "Round rug"],
+        fitout: ["Sculpted treatment lounger", "Wood trolley for the machine", "Therapist stool", "Armchair on a round rug", "2 fluted side tables", "Low wood bench", "Wall shelves", "Relief art panel", "Wood wall sculpture", "FEEL by K-Club sign"],
       },
       {
         id: "room3", badge: "3", label: "Body Sculpt", title: "Room 3 · Body treatments",
-        text: "A body treatment room with the Body Sculpt machine next to a treatment bed, two rattan armchairs for the waiting time and a relief panel on the wall.",
-        pending: true, before: "img/rooms/room3-before.jpg", versions: [["img/rooms/room3-after1.jpg", "Version 1"], ["img/rooms/room3-after2.jpg", "Version 2"]],
+        text: "A body treatment room: the Body Sculpt machine against the wall, a sculpted lounger, two rattan armchairs around a small table and a wave relief above.",
+        before: "img/rooms/room3-before.jpg", versions: [["img/rooms/room3-after1.jpg", "Proposal"]],
         marker: { x: 25.3, y: 47.4, n: "03" },
-        equipment: [EQ.bodysculpt],
-        fitout: ["Treatment bed", "2 rattan armchairs", "Relief wall panel", "Side table"],
+        fitout: ["Sculpted treatment lounger", "Therapist stool", "Product trolley", "2 rattan armchairs", "Fluted side table", "Round rug", "Wave relief panel", "Wood wall sculpture", "FEEL by K-Club sign"],
       },
       {
         id: "room4", badge: "4", label: "R-Sona", title: "Room 4 · Face and beauty",
-        text: "A twin room with two treatment beds side by side, shelves and plants at the back.",
-        pending: true, before: "img/rooms/room4-before.jpg", versions: [["img/rooms/room4-after.jpg", "Proposal"]],
+        text: "A twin room built around the existing stone counter and shelves: two treatment beds side by side, small wood trolleys, towels and products on the shelves.",
+        before: "img/rooms/room4-before.jpg", versions: [["img/rooms/room4-after.jpg", "Proposal"]],
         marker: { x: 34.1, y: 48.1, n: "04" },
-        equipment: [EQ.rsona],
-        fitout: ["2 treatment beds", "Back wall shelves", "Plants", "Bedside trolley"],
+        fitout: ["2 treatment beds", "3 wood trolleys", "Towels and products on the shelves", "Alabaster lamp", "Plant in a stone vase", "FEEL by K-Club sign"],
       },
     ],
   },
   {
     id: "cocoon", badge: "3", label: "Cocoons", sub: "Level 4",
-    intro: "The treatment cocoons on Level 4 are round wooden domes with one window on the jungle. One machine per cocoon, shown large so you can judge the space around it.",
+    intro: "The treatment cocoons on Level 4: round wooden domes with one window on the jungle, one machine per cocoon.",
     ratio: "aspect-[16/9]", before: "img/cocoon/before.jpg", beforeAlt: "Inside an empty cocoon dome today",
-    plan: { src: "img/plan/level4.jpg", alt: "Level 4 plan with the cocoons, Red Couch 360 in cocoon 03 and PEMF bed in cocoon 04" },
     items: [
       {
         id: "redcouch", badge: "03", label: "Red Couch 360", title: "Cocoon 03 · Red Couch 360",
         text: "A green cocoon: hanging ferns along the ribs, planted beds of lava rock and moss along the wall, and the red light couch in the middle facing the window.",
         versions: [["img/cocoon/redcouch.jpg", "Jungle"]],
         marker: { x: 67.5, y: 23.8, n: "03" },
-        equipment: [EQ.redcouch],
         fitout: ["Hanging ferns and pothos", "Lava rock and moss planters", "Stone water bowl", "2 rattan stools", "Round stone floor pads", "Warm LED strip at the base"],
       },
       {
@@ -156,7 +116,6 @@ export const SECTIONS = [
         text: "A calm cocoon around the PEMF bed: a ring of black river pebbles, bonsai and bamboo in stone pots, candles, and red LED lines along the ribs.",
         versions: [["img/cocoon/pemf-red.jpg", "Red LED"], ["img/cocoon/pemf-warm.jpg", "Warm light"]],
         marker: { x: 78.1, y: 32.1, n: "04" },
-        equipment: [EQ.pemf],
         fitout: ["Ring of black river pebbles", "Bonsai and bamboo in stone pots", "Round jute rug", "Pillar candles", "Red LED lines on the ribs"],
       },
     ],
