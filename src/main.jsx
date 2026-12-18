@@ -63,12 +63,13 @@ function EntrancePlan({ item, hot, setHot }) {
 }
 
 /* ---------- Furniture and finishes ---------- */
-function Equipment({ item }) {
+function Equipment({ item, current }) {
+  const fitout = item.versions.find(([s]) => s === current)?.[2] || item.fitout;
   return (
     <div className="mt-6 rounded-2xl border border-border bg-muted p-4">
       <h3 className="m-0 text-[12px] font-bold uppercase tracking-[0.12em] text-brand">Furniture and finishes</h3>
       <ul className="m-0 mt-3 flex list-none flex-wrap gap-2 p-0">
-        {item.fitout.map((f, i) => (
+        {fitout.map((f, i) => (
           <motion.li key={f} initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.03 * i, duration: 0.25 }}
             className="rounded-full border border-border bg-background px-3 py-1.5 text-[14px]">{f}</motion.li>
         ))}
@@ -192,7 +193,7 @@ function App() {
             <>
               <h2 className="m-0 mt-7 text-[28px] font-extrabold leading-tight">{item.title}</h2>
               <p className="m-0 mt-2 max-w-[720px] text-muted-foreground">{item.text}</p>
-              <Equipment item={item} />
+              <Equipment key={current} item={item} current={current} />
             </>
           )}
         </motion.section>

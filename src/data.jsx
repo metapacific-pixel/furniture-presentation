@@ -85,10 +85,14 @@ export const SECTIONS = [
       },
       {
         id: "room3", badge: "3", label: "Body Sculpt", title: "Room 3 · Body treatments",
-        text: "A body treatment room: the Body Sculpt machine against the wall, a sculpted lounger, two rattan armchairs around a small table and a wave relief above.",
-        before: "img/rooms/room3-before.jpg", versions: [["img/rooms/room3-after1.jpg", "Proposal"]],
+        text: "A bright body treatment room: the Body Sculpt machine, a sculpted lounger under a wave relief, one rattan armchair with a small table, and the stone basin left clear in its corner.",
+        before: "img/rooms/room3-before.jpg",
+        versions: [
+          ["img/rooms/room3-a.jpg", "Layout A"],
+          ["img/rooms/room3-b.jpg", "Layout B", ["Sculpted treatment lounger", "Therapist stool", "Product shelf", "1 rattan armchair", "Fluted side table", "Wave relief panel", "Palm in a stone pot", "FEEL by K-Club sign"]],
+        ],
         marker: { x: 25.3, y: 47.4, n: "03" },
-        fitout: ["Sculpted treatment lounger", "Therapist stool", "Product trolley", "2 rattan armchairs", "Fluted side table", "Round rug", "Wave relief panel", "Wood wall sculpture", "FEEL by K-Club sign"],
+        fitout: ["Sculpted treatment lounger", "Therapist stool", "Product trolley", "1 rattan armchair", "Fluted side table", "Round jute rug", "Wave relief panel", "Wood wall sculpture", "FEEL by K-Club sign"],
       },
       {
         id: "room4", badge: "4", label: "R-Sona", title: "Room 4 · Face and beauty",
@@ -106,8 +110,11 @@ export const SECTIONS = [
     items: [
       {
         id: "redcouch", badge: "03", label: "Red Couch 360", title: "Cocoon 03 · Red Couch 360",
-        text: "A green cocoon: hanging ferns along the ribs, planted beds of lava rock and moss along the wall, and the red light couch in the middle facing the window.",
-        versions: [["img/cocoon/redcouch.jpg", "Jungle"]],
+        text: "A green cocoon with the Red Couch in the middle, facing the window on the jungle, surrounded by plants and a soft red light.",
+        versions: [
+          ["img/cocoon/redcouch-big.jpg", "Big couch", ["Monstera and palm in clay and stone pots", "Ferns in stone planters", "Hanging pothos", "Round jute rug", "Small wood side table", "Thin red LED line at the base"]],
+          ["img/cocoon/redcouch.jpg", "Jungle"],
+        ],
         marker: { x: 67.5, y: 23.8, n: "03" },
         fitout: ["Hanging ferns and pothos", "Lava rock and moss planters", "Stone water bowl", "2 rattan stools", "Round stone floor pads", "Warm LED strip at the base"],
       },
