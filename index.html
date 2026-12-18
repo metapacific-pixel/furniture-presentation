@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Entrée Kabana · aménagement</title>
+<meta name="robots" content="noindex">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#14110e;--ink:#eee6dc;--mut:#b3a596;--card:#1f1a15;--acc:#c8562e;--line:#3a3028}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Manrope,system-ui,sans-serif}
+main{max-width:1100px;margin:auto;padding:24px 16px 60px}
+h1{font-size:clamp(28px,4vw,40px);line-height:1.1;margin:0 0 16px}
+nav{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}
+nav button,.more{font:600 16px Manrope,sans-serif;min-height:44px;padding:0 18px;border-radius:99px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+nav button[aria-selected=true]{background:var(--acc);border-color:var(--acc);color:#fff}
+button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.hero{width:100%;border-radius:14px;display:block}
+h2{font-size:26px;margin:16px 0 4px}
+p{color:var(--mut);margin:0 0 14px}
+.plan{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:8px;margin-top:8px}
+svg{width:100%;height:auto;display:block}
+.lab{font:600 13px Manrope,sans-serif;fill:var(--mut)}
+.alts{display:none;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px;margin-top:12px}
+.alts.open{display:grid}
+.alts img{width:100%;border-radius:10px;display:block;cursor:zoom-in}
+.more{margin-top:18px}
+dialog{border:0;padding:0;background:none;max-width:96vw}
+dialog img{max-width:96vw;max-height:92vh;border-radius:10px;display:block}
+dialog::backdrop{background:rgba(0,0,0,.85)}
+</style>
+</head>
+<body>
+<main>
+<h1>Entrée Kabana · propositions d'aménagement</h1>
+<nav id="tabs"></nav>
+<img class="hero" id="hero" alt="">
+<h2 id="t"></h2>
+<p id="d"></p>
+<div class="plan"><svg id="svg" viewBox="360 120 800 560" role="img" aria-label="Plan de l'aménagement"><defs><marker id="ar" markerWidth="8" markerHeight="8" refX="4" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8Z" fill="#c8562e"/></marker></defs><g id="gb"></g><g id="gf"></g></svg></div>
+<button class="more" id="more" aria-expanded="false"></button>
+<div class="alts" id="alts"></div>
+<dialog id="dlg"><img id="big" alt=""></dialog>
+</main>
+<script>
+{
+const M=56.6;
+function arc(cx,cy,r,a1,a2){const p=a=>[cx+r*Math.cos(a*Math.PI/180),cy+r*Math.sin(a*Math.PI/180)];const[x1,y1]=p(a1),[x2,y2]=p(a2);return `M${x1},${y1} A${r},${r} 0 ${a2-a1>180?1:0} 1 ${x2},${y2}`}
+const sofa=(cx,cy,r,a1,a2)=>`<path d="${arc(cx,cy,r,a1,a2)}" fill="none" stroke="#b07a4f" stroke-width="${0.85*M}" stroke-linecap="round"/><path d="${arc(cx,cy,r,a1,a2)}" fill="none" stroke="#e8d3b5" stroke-width="${0.5*M}" stroke-linecap="round"/>`;
+const tab=(x,y,r)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="#7a5236" stroke="#fff" stroke-width="2"/>`;
+const pot=(x,y)=>`<circle cx="${x}" cy="${y}" r="26" fill="#2f6b45"/><circle cx="${x}" cy="${y}" r="10" fill="#6aa06f"/>`;
+const chair=(x,y,rot)=>`<g transform="rotate(${rot} ${x} ${y})"><rect x="${x-24}" y="${y-24}" width="48" height="48" rx="12" fill="#5a4535"/><rect x="${x-15}" y="${y-12}" width="30" height="28" rx="8" fill="#efe7da"/></g>`;
+const desk=(x,y)=>`<rect x="${x-14}" y="${y-38}" width="28" height="76" rx="6" fill="#4a3b30"/><text class="lab" x="${x+20}" y="${y+4}">accueil</text>`;
+const tree=(x,y)=>`<circle cx="${x}" cy="${y}" r="${0.9*M}" fill="#e8d3b5" stroke="#b07a4f" stroke-width="6"/><circle cx="${x}" cy="${y}" r="30" fill="#2f6b45"/><circle cx="${x-10}" cy="${y-8}" r="7" fill="#f4e2a8"/><circle cx="${x+9}" cy="${y+6}" r="6" fill="#f4e2a8"/>`;
+const bench=()=>`<path d="M545,228 L700,193 L945,295" fill="none" stroke="#d9d2c6" stroke-width="${0.7*M}" stroke-linejoin="round" stroke-linecap="round"/><path d="M545,228 L700,193 L945,295" fill="none" stroke="#d6a446" stroke-width="12" stroke-linecap="round" stroke-dasharray="40 10"/>`;
+const lamps=()=>`<circle cx="643" cy="245" r="11" fill="none" stroke="#c8562e" stroke-width="3"/><circle cx="737" cy="250" r="11" fill="none" stroke="#c8562e" stroke-width="3"/>`;
+document.getElementById('gb').innerHTML=`
+<path d="M510,180 C600,130 820,130 965,245 C1040,320 1015,450 940,545 C850,625 720,650 620,625 C520,595 420,545 380,480 C360,380 420,230 510,180Z" fill="none" stroke="#b3a596" stroke-dasharray="8 7" opacity=".6"/>
+<text class="lab" x="905" y="190">auvent</text>
+<path d="M600,700 Q700,560 1120,395" fill="none" stroke="#6b6158" stroke-width="80" opacity=".6"/>
+<text class="lab" x="950" y="505" transform="rotate(-24 950 505)">allée buggy · dépose</text>
+<path d="M517,197 L700,157 L981,276 Q800,470 560,545 L495,545 L495,375 L533,308Z" fill="#221c17" stroke="#eee6dc" stroke-width="2.5"/>
+<text x="560" y="152" class="lab" style="fill:#6aa06f">vue jungle ↑</text>
+<rect x="395" y="400" width="80" height="120" rx="6" fill="#5b3b2b"/><text x="404" y="465" fill="#fff" font-weight="700" font-size="14">KABANA</text>
+<path d="M478,465 L520,465" stroke="#c8562e" stroke-width="4" marker-end="url(#ar)"/><text class="lab" x="402" y="540">grande entrée</text>
+<g transform="translate(468 235) rotate(-62)"><rect x="-26" y="-14" width="52" height="28" fill="none" stroke="#eee6dc"/>${[0,1,2,3,4].map(i=>`<line x1="${-26+i*10.4}" y1="-14" x2="${-26+i*10.4}" y2="14" stroke="#eee6dc"/>`).join('')}</g>
+<text class="lab" x="380" y="200">escalier ↓</text>
+<path d="M455,360 L500,340" stroke="#b3a596" stroke-dasharray="4 4" stroke-width="2"/><text class="lab" x="372" y="370">descente</text>
+<line x1="1000" y1="640" x2="${1000+2*M}" y2="640" stroke="#eee6dc" stroke-width="3"/><text class="lab" x="1000" y="630">2 m</text>`;
+const opts=[
+{id:'a',name:'A · Banquette terrazzo et arbre',d:'Banquette maçonnée en terrazzo blanc le long du fond, coussins ocre, frangipanier au centre dans un banc rond, petites tables en laiton.',alts:['a-alt1','a-alt2','a-alt3','a-alt4','a-alt5','a-alt6','a-alt7'],
+ plan:()=>bench()+tree(735,395)+tab(640,262,14)+tab(780,262,14)+tab(890,300,14)+desk(905,440)+lamps()},
+{id:'b',name:'B · Salon rond tropical',d:'Deux canapés courbes en rotin face à face autour d\'une table ronde en teck, grands pots avec palmiers, lanternes au sol.',alts:['b-alt1'],
+ plan:()=>sofa(730,300,125,145,215)+sofa(670,300,125,-35,35)+tab(700,300,34)+pot(895,305)+pot(560,505)+lamps()},
+{id:'c',name:'C · Lounge',d:'Grand canapé bas en lin écru, deux fauteuils en bois foncé, deux tables basses en pierre volcanique. L\'entrée à gauche reste libre.',alts:['c-alt1'],
+ plan:()=>sofa(720,470,160,235,305)+chair(590,330,-30)+chair(860,355,30)+tab(680,350,22)+tab(770,355,22)+lamps()}];
+const $=i=>document.getElementById(i),tabs=$('tabs'),alts=$('alts'),more=$('more');
+tabs.innerHTML=opts.map(o=>`<button role="tab" id="t-${o.id}">${o.name}</button>`).join('');
+function show(id){const o=opts.find(x=>x.id===id)||opts[0];
+ tabs.querySelectorAll('button').forEach(b=>b.setAttribute('aria-selected',b.id==='t-'+o.id));
+ $('hero').src=`img/${o.id}-main.jpg`;$('hero').alt=`Rendu IA, ${o.name}`;
+ $('t').textContent=o.name;$('d').textContent=o.d;$('gf').innerHTML=o.plan();
+ alts.innerHTML=o.alts.map((a,i)=>`<img src="img/${a}.jpg" loading="lazy" alt="Autre version ${i+1}">`).join('');
+ alts.classList.remove('open');more.setAttribute('aria-expanded','false');
+ more.textContent=`Voir les autres versions (${o.alts.length})`;
+ if(location.hash!=='#'+o.id)history.replaceState(null,'','#'+o.id)}
+tabs.addEventListener('click',e=>{const b=e.target.closest('button');if(b)show(b.id.slice(2))});
+more.addEventListener('click',()=>{const o=alts.classList.toggle('open');more.setAttribute('aria-expanded',o);more.textContent=(o?'Masquer':'Voir')+more.textContent.replace(/^(Voir|Masquer)/,'');});
+alts.addEventListener('click',e=>{if(e.target.tagName==='IMG'){$('big').src=e.target.src;$('dlg').showModal()}});
+$('dlg').addEventListener('click',()=>$('dlg').close());
+$('hero').addEventListener('click',e=>{$('big').src=e.target.src;$('dlg').showModal()});
+addEventListener('hashchange',()=>show(location.hash.slice(1)));
+show(location.hash.slice(1));
+}
+</script>
+</body>
+</html>
