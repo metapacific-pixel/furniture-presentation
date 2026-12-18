@@ -1,10 +1,11 @@
 # Build
 
-Source: `src/main.jsx` + `src/ui/*` (React, motion, Tailwind 3). Components ported from 21st.dev:
-Image Comparison Slider (@wensity), Animated Tabs and Hover Expand (smoothui).
+Sources: `src/main.jsx` (app), `src/data.jsx` (texts, images, machines), `src/ui/*` (21st.dev components ported).
 
-    npm i react@18.3.1 react-dom@18.3.1 motion framer-motion clsx tailwind-merge esbuild tailwindcss@3.4.17
-    npx esbuild src/main.jsx --bundle --minify --format=iife --jsx=automatic --define:process.env.NODE_ENV='"production"' --outfile=assets/app.js
-    npx tailwindcss -c src/tailwind.config.js -i src/app.css -o assets/app.css --minify
+```
+cd /tmp/fp-build   # node_modules: react react-dom motion framer-motion clsx tailwind-merge tailwindcss@3 esbuild
+NODE_PATH=/tmp/fp-build/node_modules npx esbuild $R/src/main.jsx --bundle --minify --format=iife --jsx=automatic --loader:.jsx=jsx --define:process.env.NODE_ENV='"production"' --outfile=$R/assets/app.js
+npx tailwindcss -c tw.config.js -i $R/src/app.css -o $R/assets/app.css --minify   # tw.config.js = src/tailwind.config.js with an absolute content path
+```
 
-Images: `img/<option>-main.jpg`, `img/<option>-altN.jpg`, `img/before.jpg` (today's photo).
+To add the treatment room renders: put them in `img/rooms/` (room1-before.jpg, room1-after.jpg, room2-..., room3-after1/after2, room4-...), 1600x900, then remove `pending: true` for that room in `src/data.jsx`.

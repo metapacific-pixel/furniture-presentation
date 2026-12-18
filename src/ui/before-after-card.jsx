@@ -11,7 +11,7 @@ const clamp01 = (n) => Math.min(1, Math.max(0, n));
 export function BeforeAfterCard({
   afterSrc, beforeSrc, afterAlt = "After", beforeAlt = "Before",
   beforeLabel = "Before", afterLabel = "After", caption,
-  defaultPosition = 50, showPercent = true, autoDemo = true, className,
+  defaultPosition = 50, showPercent = true, autoDemo = true, ratio = "aspect-[4/3]", className,
 }) {
   const reduceMotion = useReducedMotion();
   const frameRef = React.useRef(null);
@@ -36,7 +36,7 @@ export function BeforeAfterCard({
       duration: 1.65, times: [0, 0.55, 1], ease: EASE_OUT, delay: 0.35,
     });
     return () => { demoControls.current?.stop(); demoControls.current = null; };
-  }, [afterSrc, autoDemo, reduceMotion, defaultPosition, wipe]);
+  }, [afterSrc, beforeSrc, autoDemo, reduceMotion, defaultPosition, wipe]);
 
   const clipPath = useTransform(wipe, (v) => `inset(0 ${100 - clamp01(v) * 100}% 0 0)`);
   const handleLeft = useTransform(wipe, (v) => `${clamp01(v) * 100}%`);
@@ -76,13 +76,13 @@ export function BeforeAfterCard({
         onPointerDown={onPointerDown} onPointerMove={onPointerMove}
         onPointerUp={endDrag} onPointerCancel={endDrag} onKeyDown={onKeyDown}
         className={cn(
-          "relative isolate aspect-[4/3] w-full overflow-hidden rounded-2xl bg-[#0a0a0b] outline-none",
+          "relative isolate w-full overflow-hidden", ratio, " rounded-2xl bg-[#0a0a0b] outline-none",
           "ring-1 ring-white/10 [box-shadow:0_1px_2px_rgba(0,0,0,.5),0_28px_56px_-28px_rgba(0,0,0,.85)]",
           "focus-visible:ring-2 focus-visible:ring-brand cursor-ew-resize touch-none select-none",
         )}
       >
         <div className="absolute inset-0">
-          <img src={beforeSrc} alt={beforeAlt} draggable={false} decoding="async" className="h-full w-full object-cover" />
+          <img key={beforeSrc} src={beforeSrc} alt={beforeAlt} draggable={false} decoding="async" className="h-full w-full object-cover" />
         </div>
         <motion.div className="absolute inset-0" style={{ clipPath }}>
           <motion.img
