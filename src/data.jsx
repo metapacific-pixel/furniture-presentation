@@ -8,60 +8,31 @@ export function Arc({ cx, cy, r, a1, a2 }) {
   return (<><path d={d} fill="none" stroke="#b07a4f" strokeWidth={0.85 * M} strokeLinecap="round" /><path d={d} fill="none" stroke="#e8d3b5" strokeWidth={0.5 * M} strokeLinecap="round" /></>);
 }
 
-const BENCH_VARIANTS = [
-  ["a-alt1", "Version 2", "Same bench, central bench seat and podium"],
-  ["a-alt7", "Long curve", "Long terrazzo curve, ochre cushions, brass tables"],
-  ["a-alt2", "Frangipani end", "Tree at the right end, teak tables"],
-  ["a-alt3", "Stone & teak", "Natural stone, teak seat, LED under the seat"],
-  ["a-alt4", "Rattan pendants", "Woven pendants, rattan poufs, round bench"],
-  ["a-alt5", "Microcement", "Olive cushions, fern planter behind"],
-  ["a-alt6", "Evening", "LED glow, lanterns, lit ceiling"],
+
+
+const feelPlan = (art) => [
+  { id: "art", label: art, d: () => <circle cx={735} cy={225} r={26} fill="#b07a4f" stroke="#fff" strokeWidth={2} /> },
+  { id: "sofas", label: "2 curved boucle sofas, one on each side, movable", d: () => (
+    <>{[[590, 270, -20], [880, 285, 25]].map(([x, y, r]) => <g key={x} transform={`rotate(${r} ${x} ${y})`}><rect x={x - 65} y={y - 25} width={130} height={50} rx={25} fill="#e8d3b5" stroke="#b07a4f" strokeWidth={4} /></g>)}</>) },
+  { id: "tables", label: "2 small round side tables", d: () => (<>{[[660, 300], [810, 310]].map(([x, y]) => <circle key={x} cx={x} cy={y} r={13} fill="#c9a77a" stroke="#fff" strokeWidth={2} />)}</>) },
+  { id: "desk", label: "FEEL reception desk, 1.2 m, front left by the column", d: () => <rect x={588} y={486} width={64} height={28} rx={8} fill="#6b5240" transform="rotate(-18 620 500)" /> },
 ];
 
 export const SECTIONS = [
   {
     id: "entrance", badge: "1", label: "Entrance", sub: "Lobby",
-    intro: "The arrival lounge under the canopy, next to the buggy drop-off. The Kabana door and the stairs on the left stay clear in every option.",
+    intro: "The FEEL arrival lounge under the canopy, next to the buggy drop-off. Movable furniture at the back, a small reception at the front left, and a sculpture to photograph on arrival. The Kabana door and the stairs on the left stay clear.",
     ratio: "aspect-[4/3]", before: "img/before.jpg", beforeAlt: "The entrance slab today, empty",
     items: [
-      {
-        id: "a", badge: "A", label: "Terrazzo bench", title: "Terrazzo bench and frangipani",
-        text: "A built-in white terrazzo bench follows the back of the slab, with ochre cushions, a frangipani tree in a round bench at the centre and small brass side tables.",
-        versions: [["img/a-main.jpg", "Main version"]],
-        alts: [["a-main", "Main version", "Golden hour, lit tree"], ...BENCH_VARIANTS],
-        plan: [
-          { id: "bench", label: "Terrazzo bench, about 7 m", d: () => (
-            <><path d="M545,228 L700,193 L945,295" fill="none" stroke="#d9d2c6" strokeWidth={0.7 * M} strokeLinejoin="round" strokeLinecap="round" />
-              <path d="M545,228 L700,193 L945,295" fill="none" stroke="#d6a446" strokeWidth={12} strokeLinecap="round" strokeDasharray="40 10" /></>) },
-          { id: "tree", label: "Frangipani in a round bench, Ø 1.8 m", d: () => (
-            <><circle cx={735} cy={395} r={0.9 * M} fill="#e8d3b5" stroke="#b07a4f" strokeWidth={6} /><circle cx={735} cy={395} r={30} fill="#2f6b45" />
-              <circle cx={725} cy={387} r={7} fill="#f4e2a8" /><circle cx={744} cy={401} r={6} fill="#f4e2a8" /></>) },
-          { id: "tables", label: "3 brass side tables", d: () => (<>{[[640, 262], [780, 262], [890, 300]].map(([x, y]) => <circle key={x} cx={x} cy={y} r={14} fill="#c9a24a" stroke="#fff" strokeWidth={2} />)}</>) },
-          { id: "desk", label: "Welcome podium by the buggy drop-off", d: () => <rect x={891} y={402} width={28} height={76} rx={6} fill="#6b5240" /> },
-        ],
-      },
-      {
-        id: "b", badge: "B", label: "Round lounge", title: "Tropical round lounge",
-        text: "Two curved rattan sofas face each other around a round teak table, with large stone planters, palms and lanterns along the edge.",
-        versions: [["img/b-main.jpg", "Morning"], ["img/b-alt1.jpg", "Golden hour"]],
-        plan: [
-          { id: "sofas", label: "2 curved rattan sofas, 8 to 10 seats", d: () => (
-            <>{[[730, 145, 215], [670, -35, 35]].map(([cx, a1, a2]) => <Arc key={cx} cx={cx} cy={300} r={125} a1={a1} a2={a2} />)}</>) },
-          { id: "table", label: "Round teak table, Ø 1.2 m", d: () => <circle cx={700} cy={300} r={34} fill="#7a5236" stroke="#fff" strokeWidth={2} /> },
-          { id: "palms", label: "2 stone planters with palms", d: () => (<>{[[895, 305], [560, 505]].map(([x, y]) => <g key={x}><circle cx={x} cy={y} r={26} fill="#2f6b45" /><circle cx={x} cy={y} r={10} fill="#6aa06f" /></g>)}</>) },
-        ],
-      },
-      {
-        id: "c", badge: "C", label: "Jungle lounge", title: "Jungle lounge",
-        text: "A long low sofa in off-white linen with sage cushions, two dark wood armchairs and two volcanic stone coffee tables. The entrance on the left stays clear.",
-        versions: [["img/c-main.jpg", "Daylight"], ["img/c-alt1.jpg", "Boucle and cane"]],
-        plan: [
-          { id: "sofa", label: "Low linen sofa, 5 seats", d: () => <Arc cx={720} cy={470} r={160} a1={235} a2={305} /> },
-          { id: "chairs", label: "2 dark wood armchairs", d: () => (<>{[[590, 330, -30], [860, 355, 30]].map(([x, y, r]) => (
-            <g key={x} transform={`rotate(${r} ${x} ${y})`}><rect x={x - 24} y={y - 24} width={48} height={48} rx={12} fill="#5a4535" /><rect x={x - 15} y={y - 12} width={30} height={28} rx={8} fill="#efe7da" /></g>))}</>) },
-          { id: "tables", label: "2 volcanic stone tables", d: () => (<>{[[680, 350], [770, 355]].map(([x, y]) => <circle key={x} cx={x} cy={y} r={22} fill="#3b3631" stroke="#fff" strokeWidth={2} />)}</>) },
-        ],
-      },
+      { id: "silhouette", badge: "A", label: "Silhouette", title: "FEEL lobby · Silhouette",
+        text: "The FEEL by K-Club welcome. A sliced teak human silhouette stands at the centre as the arrival photo spot, with one curved boucle sofa on each side and a small round table beside each. The 1.2 m reception desk sits at the front left, by the column, so the Kabana door stays clear. All furniture is movable and nothing sits on the open edge where the rain comes in.",
+        versions: [["img/feel/entrance-silhouette.jpg", "Sunset"]], plan: feelPlan("Sliced teak silhouette, about 2.7 m") },
+      { id: "fingerprint", badge: "B", label: "Fingerprint", title: "FEEL lobby · Fingerprint",
+        text: "The same layout with a 3 m fingerprint in sliced teak on a plinth engraved THERE IS ONLY ONE YOU.",
+        versions: [["img/feel/entrance-fingerprint.jpg", "Sunset"]], plan: feelPlan("Sliced teak fingerprint, about 3 m") },
+      { id: "spiral", badge: "C", label: "Spiral column", title: "FEEL lobby · Spiral column",
+        text: "The same layout with a 3.5 m twisting column of sliced teak on a small round plinth. Its small footprint leaves plenty of room to walk around.",
+        versions: [["img/feel/entrance-spiral.jpg", "Sunset"]], plan: feelPlan("Sliced teak spiral column, about 3.5 m") },
     ],
   },
   {
@@ -71,10 +42,10 @@ export const SECTIONS = [
     items: [
       {
         id: "room1", badge: "1", label: "Consultation", title: "Room 1 · Doctor consultation",
-        text: "The doctor's consultation room. A stone desk with a chair for the doctor and two armchairs for the guest, the skin analyser on a wood plinth, a screen on the wall and open shelves.",
+        text: "The doctor's consultation room. A stone desk with light cane chairs that guests can move, the Janus skin analyser on a small fluted teak plinth at table height, a screen on the wall, and the shelves used as a retail display of the FEEL product collection.",
         before: "img/rooms/room1-before.jpg", versions: [["img/rooms/room1-after.jpg", "Proposal"]],
         marker: { x: 7.6, y: 50, n: "01" },
-        fitout: ["Stone desk", "Leather desk chair", "2 sage armchairs", "Fluted wood plinth for the analyser", "Wall screen", "Open shelves with decor", "Alabaster table lamp", "Relief art panel"],
+        fitout: ["Stone desk", "3 bentwood cane chairs", "Small fluted teak plinth for the Janus, table height", "FEEL product collection on the shelves", "Wall screen", "Alabaster table lamp", "Relief art panel"],
       },
       {
         id: "room2", badge: "2", label: "NeoSkin", title: "Room 2 · Face treatments",
@@ -105,7 +76,7 @@ export const SECTIONS = [
   },
   {
     id: "cocoon", badge: "3", label: "Cocoons", sub: "Level 4",
-    intro: "The treatment cocoons on Level 4: round wooden domes with one window on the jungle, one machine per cocoon.",
+    intro: "The treatment cocoons on Level 4: round wooden domes, one machine per cocoon. Only the HBOT cocoon has a window on the jungle.",
     ratio: "aspect-[16/9]", before: "img/cocoon/before.jpg", beforeAlt: "Inside an empty cocoon dome today",
     items: [
       {
@@ -120,10 +91,14 @@ export const SECTIONS = [
       },
       {
         id: "pemf", badge: "04", label: "PEMF bed", title: "Cocoon 04 · PEMF bed",
-        text: "A calm cocoon around the PEMF bed: a ring of black river pebbles, bonsai and bamboo in stone pots, candles, and red LED lines along the ribs.",
-        versions: [["img/cocoon/pemf-red.jpg", "Red LED"], ["img/cocoon/pemf-warm.jpg", "Warm light"]],
+        text: "The PEMF cocoons have no window. A clean white and red room: white river stones and gravel, dry bamboo, red LED light at floor level around the stones and around the bed, and no plants.",
+        versions: [
+          ["img/cocoon/pemf-terrazzo.jpg", "Terrazzo floor", ["Light terrazzo floor around the bed", "White pebble beds with black edging", "Split bamboo wall with warm top light", "2 paper floor lamps", "White boulders", "Red LED ring and line at floor level"]],
+          ["img/cocoon/pemf-bamboo.jpg", "Bamboo wall", ["Tall dry bamboo wall", "Raked white gravel and white stones", "2 rattan floor lamps", "2 small ferns in white stone pots", "Round tatami mat", "Wide red LED ring at floor level"]],
+          ["img/cocoon/pemf-slats.jpg", "Bamboo slats", ["Split bamboo slat wall with warm top light", "White pebbles and white boulders", "2 paper floor lamps", "Round tatami mat", "Red LED ring at floor level"]],
+        ],
         marker: { x: 78.1, y: 32.1, n: "04" },
-        fitout: ["Ring of black river pebbles", "Bonsai and bamboo in stone pots", "Round jute rug", "Pillar candles", "Red LED lines on the ribs"],
+        fitout: ["White river stones and gravel", "Dry bamboo", "Red LED at floor level", "Floor lamps", "No window, no plants"],
       },
     ],
   },
