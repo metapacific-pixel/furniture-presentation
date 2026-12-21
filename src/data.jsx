@@ -28,8 +28,8 @@ export const SECTIONS = [
         text: "The FEEL by K-Club welcome. A sliced teak human silhouette stands at the centre as the arrival photo spot, with one curved boucle sofa on each side and a small round table beside each. The 1.2 m reception desk sits at the front left, by the column, so the Kabana door stays clear. All furniture is movable and nothing sits on the open edge where the rain comes in.",
         versions: [["img/feel/entrance-silhouette.jpg", "Sunset"]], plan: feelPlan("Sliced teak silhouette, about 2.7 m") },
       { id: "fingerprint", badge: "B", label: "Fingerprint", title: "FEEL lobby · Fingerprint",
-        text: "The same layout with a 3 m fingerprint in sliced teak on a plinth engraved THERE IS ONLY ONE YOU.",
-        versions: [["img/feel/entrance-fingerprint.jpg", "Sunset"]], plan: feelPlan("Sliced teak fingerprint, about 3 m") },
+        text: "A 3 m fingerprint in carved teak on a plinth engraved THERE IS ONLY ONE YOU, the arrival photo spot. One curved sofa on each side and a round teak FEEL desk at the front left, so the Kabana door stays clear.",
+        versions: [["img/feel/entrance-fingerprint.jpg", "Daylight"]], plan: feelPlan("Carved teak fingerprint, about 3 m") },
       { id: "spiral", badge: "C", label: "Spiral column", title: "FEEL lobby · Spiral column",
         text: "The same layout with a 3.5 m twisting column of sliced teak on a small round plinth. Its small footprint leaves plenty of room to walk around.",
         versions: [["img/feel/entrance-spiral.jpg", "Sunset"]], plan: feelPlan("Sliced teak spiral column, about 3.5 m") },
@@ -76,19 +76,9 @@ export const SECTIONS = [
   },
   {
     id: "cocoon", badge: "3", label: "Cocoons", sub: "Level 4",
-    intro: "The treatment cocoons on Level 4: round wooden domes, one machine per cocoon. Only the HBOT cocoon has a window on the jungle.",
+    intro: "The treatment cocoons on Level 4: round wooden domes, one machine per cocoon, no window.",
     ratio: "aspect-[16/9]", before: "img/cocoon/before.jpg", beforeAlt: "Inside an empty cocoon dome today",
     items: [
-      {
-        id: "redcouch", badge: "03", label: "Red Couch 360", title: "Cocoon 03 · Red Couch 360",
-        text: "A green cocoon with the Red Couch in the middle, facing the window on the jungle, surrounded by plants and a soft red light.",
-        versions: [
-          ["img/cocoon/redcouch-big.jpg", "Big couch", ["Monstera and palm in clay and stone pots", "Ferns in stone planters", "Hanging pothos", "Round jute rug", "Small wood side table", "Thin red LED line at the base"]],
-          ["img/cocoon/redcouch.jpg", "Jungle"],
-        ],
-        marker: { x: 67.5, y: 23.8, n: "03" },
-        fitout: ["Hanging ferns and pothos", "Lava rock and moss planters", "Stone water bowl", "2 rattan stools", "Round stone floor pads", "Warm LED strip at the base"],
-      },
       {
         id: "pemf", badge: "04", label: "PEMF bed", title: "Cocoon 04 · PEMF bed",
         text: "The PEMF cocoons have no window. A clean white and red room: white river stones and gravel, dry bamboo, red LED light at floor level around the stones and around the bed, and no plants.",
@@ -96,6 +86,8 @@ export const SECTIONS = [
           ["img/cocoon/pemf-terrazzo.jpg", "Terrazzo floor", ["Light terrazzo floor around the bed", "White pebble beds with black edging", "Split bamboo wall with warm top light", "2 paper floor lamps", "White boulders", "Red LED ring and line at floor level"]],
           ["img/cocoon/pemf-bamboo.jpg", "Bamboo wall", ["Tall dry bamboo wall", "Raked white gravel and white stones", "2 rattan floor lamps", "2 small ferns in white stone pots", "Round tatami mat", "Wide red LED ring at floor level"]],
           ["img/cocoon/pemf-slats.jpg", "Bamboo slats", ["Split bamboo slat wall with warm top light", "White pebbles and white boulders", "2 paper floor lamps", "Round tatami mat", "Red LED ring at floor level"]],
+          ["img/cocoon/pemf-linen.jpg", "White linen", ["Off-white linen drapes over the dome", "White lime plaster floor", "Ring of white river pebbles", "Red LED ring in the floor and at the base of the drapes", "2 white ceramic stools and a white stone side table"]],
+          ["img/cocoon/pemf-rednight.jpg", "Red night", ["Glowing red ceiling ring", "Woven ata grass panels lit from below", "Light terrazzo floor", "White boulders with small red uplights", "Curved teak bench with white linen cushions"]],
         ],
         marker: { x: 78.1, y: 32.1, n: "04" },
         fitout: ["White river stones and gravel", "Dry bamboo", "Red LED at floor level", "Floor lamps", "No window, no plants"],
