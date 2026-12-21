@@ -22,17 +22,17 @@ export const SECTIONS = [
   {
     id: "entrance", badge: "1", label: "Entrance", sub: "Lobby",
     intro: "The FEEL arrival lounge under the canopy, next to the buggy drop-off. Movable furniture at the back, a small reception at the front left, and a sculpture to photograph on arrival. The Kabana door and the stairs on the left stay clear.",
-    ratio: "aspect-[4/3]", before: "img/before.webp", beforeAlt: "The entrance slab today, empty",
+    ratio: "aspect-[4/3]", before: "img/before.webp?v=13", beforeAlt: "The entrance slab today, empty",
     items: [
       { id: "silhouette", badge: "A", label: "Silhouette", title: "FEEL lobby · Silhouette",
         text: "The FEEL by K-Club welcome. A sliced teak human silhouette stands at the centre as the arrival photo spot, with one curved boucle sofa on each side and a small round table beside each. The 1.2 m reception desk sits at the front left, by the column, so the Kabana door stays clear. All furniture is movable and nothing sits on the open edge where the rain comes in.",
-        versions: [["img/feel/entrance-silhouette.webp", "Sunset"]], plan: feelPlan("Sliced teak silhouette, about 2.7 m") },
+        versions: [["img/feel/entrance-silhouette.webp?v=13", "Sunset"]], plan: feelPlan("Sliced teak silhouette, about 2.7 m") },
       { id: "fingerprint", badge: "B", label: "Fingerprint", title: "FEEL lobby · Fingerprint",
         text: "A 3 m fingerprint in carved teak on a plinth engraved THERE IS ONLY ONE YOU, the arrival photo spot. One curved sofa on each side and a round teak FEEL desk at the front left, so the Kabana door stays clear.",
-        versions: [["img/feel/entrance-fingerprint.webp", "Daylight"]], plan: feelPlan("Carved teak fingerprint, about 3 m") },
+        versions: [["img/feel/entrance-fingerprint.webp?v=13", "Daylight"]], plan: feelPlan("Carved teak fingerprint, about 3 m") },
       { id: "spiral", badge: "C", label: "Spiral column", title: "FEEL lobby · Spiral column",
         text: "The same layout with a 3.5 m twisting column of sliced teak on a small round plinth, set at the back of the slab against the planters. Its small footprint leaves plenty of room to walk around.",
-        versions: [["img/feel/entrance-spiral.webp", "Sunset"]], plan: feelPlan("Sliced teak spiral column, about 3.5 m") },
+        versions: [["img/feel/entrance-spiral.webp?v=13", "Sunset"]], plan: feelPlan("Sliced teak spiral column, about 3.5 m") },
     ],
   },
   {
@@ -43,24 +43,24 @@ export const SECTIONS = [
       {
         id: "room1", badge: "1", label: "Consultation", title: "Room 1 · Doctor consultation",
         text: "The doctor's consultation room. A long stone desk with light cane chairs that guests can move and the Janus skin analyser on its end, where the guest sits on a small stool or an exam chair with knees under the table, a screen on the wall, and the shelves used as a retail display of the FEEL product collection.",
-        before: "img/rooms/room1-before.webp", versions: [["img/rooms/room1-after.webp", "Stool"], ["img/rooms/room1-after-c.webp", "Exam chair"], ["img/rooms/room1-after-b.webp", "Cane chair"]],
+        before: "img/rooms/room1-before.webp?v=13", versions: [["img/rooms/room1-after.webp?v=13", "Stool"], ["img/rooms/room1-after-c.webp?v=13", "Exam chair"], ["img/rooms/room1-after-b.webp?v=13", "Cane chair"]],
         marker: { x: 7.6, y: 50, n: "01" },
         fitout: ["Long stone desk with the Janus on its end", "Bentwood cane chairs", "Small upholstered stool or swivel exam chair for the Janus", "FEEL product collection on the shelves", "Wall screen", "Alabaster table lamp", "Relief art panel"],
       },
       {
         id: "room2", badge: "2", label: "NeoSkin", title: "Room 2 · Face treatments",
         text: "A face treatment room: a sculpted lounger in the middle, the NeoSkin on a wood trolley beside it, an armchair on a round rug, and the stone basin kept in its corner.",
-        before: "img/rooms/room2-before.webp", versions: [["img/rooms/room2-after.webp", "Proposal"]],
+        before: "img/rooms/room2-before.webp?v=13", versions: [["img/rooms/room2-after.webp?v=13", "Proposal"]],
         marker: { x: 16.4, y: 48.1, n: "02" },
         fitout: ["Sculpted treatment lounger", "Wood trolley for the machine", "Therapist stool", "Armchair on a round rug", "2 fluted side tables", "Low wood bench", "Wall shelves", "Relief art panel", "Wood wall sculpture", "FEEL by K-Club sign"],
       },
       {
         id: "room3", badge: "3", label: "Body Sculpt", title: "Room 3 · Body treatments",
         text: "A bright body treatment room: the Body Sculpt machine, a sculpted lounger under a wave relief, one rattan armchair with a small table, and the stone basin left clear in its corner.",
-        before: "img/rooms/room3-before.webp",
+        before: "img/rooms/room3-before.webp?v=13",
         versions: [
-          ["img/rooms/room3-a.webp", "Layout A"],
-          ["img/rooms/room3-b.webp", "Layout B", ["Sculpted treatment lounger", "Therapist stool", "Product shelf", "1 rattan armchair", "Fluted side table", "Wave relief panel", "Palm in a stone pot", "FEEL by K-Club sign"]],
+          ["img/rooms/room3-a.webp?v=13", "Layout A"],
+          ["img/rooms/room3-b.webp?v=13", "Layout B", ["Sculpted treatment lounger", "Therapist stool", "Product shelf", "1 rattan armchair", "Fluted side table", "Wave relief panel", "Palm in a stone pot", "FEEL by K-Club sign"]],
         ],
         marker: { x: 25.3, y: 47.4, n: "03" },
         fitout: ["Sculpted treatment lounger", "Therapist stool", "Product trolley", "1 rattan armchair", "Fluted side table", "Round jute rug", "Wave relief panel", "Wood wall sculpture", "FEEL by K-Club sign"],
@@ -68,7 +68,7 @@ export const SECTIONS = [
       {
         id: "room4", badge: "4", label: "R-Sona", title: "Room 4 · Face and beauty",
         text: "A twin room built around the existing stone counter and shelves: two treatment beds side by side, small wood trolleys, towels and products on the shelves.",
-        before: "img/rooms/room4-before.webp", versions: [["img/rooms/room4-after.webp", "Proposal"]],
+        before: "img/rooms/room4-before.webp?v=13", versions: [["img/rooms/room4-after.webp?v=13", "Proposal"]],
         marker: { x: 34.1, y: 48.1, n: "04" },
         fitout: ["2 treatment beds", "3 wood trolleys", "Towels and products on the shelves", "Alabaster lamp", "Plant in a stone vase", "FEEL by K-Club sign"],
       },
@@ -77,16 +77,16 @@ export const SECTIONS = [
   {
     id: "cocoon", badge: "3", label: "Cocoons", sub: "Level 4",
     intro: "The treatment cocoons on Level 4: round wooden domes, one machine per cocoon, no window.",
-    ratio: "aspect-[16/9]", before: "img/cocoon/before.webp", beforeAlt: "Inside an empty cocoon dome today",
+    ratio: "aspect-[16/9]", before: "img/cocoon/before.webp?v=13", beforeAlt: "Inside an empty cocoon dome today",
     items: [
       {
         id: "pemf", badge: "04", label: "PEMF bed", title: "Cocoon 04 · PEMF bed",
         text: "The PEMF cocoons have no window. Calm rooms in wood, white and red: natural Bali materials, a few quiet decorative pieces, and red LED light at floor level around the bed.",
         versions: [
-          ["img/cocoon/pemf-terrazzo.webp", "Terrazzo floor", ["Light terrazzo floor around the bed", "White pebble beds with black edging", "Split bamboo wall with warm top light", "2 paper floor lamps", "White boulders", "Red LED ring and line at floor level"]],
-          ["img/cocoon/pemf-bamboo.webp", "Bamboo wall", ["Tall dry bamboo wall", "Raked white gravel and white stones", "2 rattan floor lamps", "2 small ferns in white stone pots", "Round tatami mat", "Wide red LED ring at floor level"]],
-          ["img/cocoon/pemf-slats.webp", "Bamboo slats", ["Split bamboo slat wall with warm top light", "White pebbles and white boulders", "2 paper floor lamps", "Round tatami mat", "Red LED ring at floor level"]],
-          ["img/cocoon/pemf-ata-platform.webp", "Woven panels", ["Woven ata grass wall panels with red backlight", "Smaller, more intimate dome", "Oak floor and round wood platform under the bed", "Bonsai on a dark stone block", "Dry bamboo poles", "Ikebana branch in a ceramic bowl", "Hanging paper lantern", "2 round paper floor lanterns", "Low teak console with vase and incense", "Moss ball on a black plate", "Red ceiling halo and red floor spots"]],
+          ["img/cocoon/pemf-terrazzo.webp?v=13", "Terrazzo floor", ["Light terrazzo floor around the bed", "White pebble beds with black edging", "Split bamboo wall with warm top light", "2 paper floor lamps", "White boulders", "Red LED ring and line at floor level"]],
+          ["img/cocoon/pemf-bamboo.webp?v=13", "Bamboo wall", ["Tall dry bamboo wall", "Raked white gravel and white stones", "2 rattan floor lamps", "2 small ferns in white stone pots", "Round tatami mat", "Wide red LED ring at floor level"]],
+          ["img/cocoon/pemf-slats.webp?v=13", "Bamboo slats", ["Split bamboo slat wall with warm top light", "White pebbles and white boulders", "2 paper floor lamps", "Round tatami mat", "Red LED ring at floor level"]],
+          ["img/cocoon/pemf-ata-platform.webp?v=13", "Woven panels", ["Woven ata grass wall panels with red backlight", "Smaller, more intimate dome", "Oak floor and round wood platform under the bed", "Bonsai on a dark stone block", "Dry bamboo poles", "Ikebana branch in a ceramic bowl", "Hanging paper lantern", "2 round paper floor lanterns", "Low teak console with vase and incense", "Moss ball on a black plate", "Red ceiling halo and red floor spots"]],
         ],
         marker: { x: 78.1, y: 32.1, n: "04" },
         fitout: ["White river stones and gravel", "Dry bamboo", "Red LED at floor level", "Floor lamps", "No window"],
