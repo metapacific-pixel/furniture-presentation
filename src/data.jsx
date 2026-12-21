@@ -42,10 +42,10 @@ export const SECTIONS = [
     items: [
       {
         id: "room1", badge: "1", label: "Consultation", title: "Room 1 · Doctor consultation",
-        text: "The doctor's consultation room. A stone desk with light cane chairs that guests can move, the Janus skin analyser on a small fluted teak plinth at table height, a screen on the wall, and the shelves used as a retail display of the FEEL product collection.",
-        before: "img/rooms/room1-before.webp", versions: [["img/rooms/room1-after.webp", "Proposal"]],
+        text: "The doctor's consultation room. A long stone desk with light cane chairs that guests can move and the Janus skin analyser on its end, where the guest sits with knees under the table, a screen on the wall, and the shelves used as a retail display of the FEEL product collection.",
+        before: "img/rooms/room1-before.webp", versions: [["img/rooms/room1-after.webp", "Light shelves"], ["img/rooms/room1-after-b.webp", "Dark shelves"]],
         marker: { x: 7.6, y: 50, n: "01" },
-        fitout: ["Stone desk", "3 bentwood cane chairs", "Small fluted teak plinth for the Janus, table height", "FEEL product collection on the shelves", "Wall screen", "Alabaster table lamp", "Relief art panel"],
+        fitout: ["Long stone desk with the Janus on its end", "4 bentwood cane chairs", "FEEL product collection on the shelves", "Wall screen", "Alabaster table lamp", "Relief art panel"],
       },
       {
         id: "room2", badge: "2", label: "NeoSkin", title: "Room 2 · Face treatments",
