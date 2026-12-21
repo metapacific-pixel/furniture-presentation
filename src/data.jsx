@@ -81,7 +81,7 @@ export const SECTIONS = [
     items: [
       {
         id: "pemf", badge: "04", label: "PEMF bed", title: "Cocoon 04 · PEMF bed",
-        text: "The PEMF cocoons have no window. A clean white and red room: white river stones and gravel, dry bamboo, red LED light at floor level around the stones and around the bed, and no plants.",
+        text: "The PEMF cocoons have no window. Calm rooms in wood, white and red: natural Bali materials, a few quiet decorative pieces, and red LED light at floor level around the bed.",
         versions: [
           ["img/cocoon/pemf-terrazzo.jpg", "Terrazzo floor", ["Light terrazzo floor around the bed", "White pebble beds with black edging", "Split bamboo wall with warm top light", "2 paper floor lamps", "White boulders", "Red LED ring and line at floor level"]],
           ["img/cocoon/pemf-bamboo.jpg", "Bamboo wall", ["Tall dry bamboo wall", "Raked white gravel and white stones", "2 rattan floor lamps", "2 small ferns in white stone pots", "Round tatami mat", "Wide red LED ring at floor level"]],
@@ -90,7 +90,7 @@ export const SECTIONS = [
           ["img/cocoon/pemf-ata-platform.jpg", "Woven panels and platform", ["Woven ata grass wall panels with red backlight", "Oak floor and round wood platform under the bed", "Bonsai on a dark stone block", "Dry bamboo poles", "Ikebana branch in a ceramic bowl", "Hanging paper lantern", "Red ceiling halo and red floor spots"]],
         ],
         marker: { x: 78.1, y: 32.1, n: "04" },
-        fitout: ["White river stones and gravel", "Dry bamboo", "Red LED at floor level", "Floor lamps", "No window, no plants"],
+        fitout: ["White river stones and gravel", "Dry bamboo", "Red LED at floor level", "Floor lamps", "No window"],
       },
     ],
   },
