@@ -62,6 +62,27 @@ function EntrancePlan({ item, hot, setHot }) {
   );
 }
 
+/* ---------- Order sheets to download ---------- */
+function Downloads({ downloads, className }) {
+  if (!downloads) return null;
+  return (
+    <div className={className}>
+      <h3 className="m-0 text-[12px] font-bold uppercase tracking-[0.12em] text-brand">Order sheets</h3>
+      <ul className="m-0 mt-3 flex list-none flex-wrap gap-2 p-0">
+        {downloads.map(([href, name, meta]) => (
+          <li key={href}>
+            <a href={href} download className="inline-flex min-h-[44px] items-center gap-3 rounded-xl border border-border bg-background px-4 py-2 text-[14px] text-foreground no-underline transition-colors hover:border-brand focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">
+              <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M12 3v12" /><path d="m7 10 5 5 5-5" /><path d="M5 21h14" /></svg>
+              <span><span className="font-semibold">{name}</span><span className="ml-2 text-muted-foreground">{meta}</span></span>
+            </a>
+          </li>
+        ))}
+      </ul>
+      <p className="m-0 mt-2 text-[13px] text-muted-foreground">Proposed dimensions, to be checked on site before ordering.</p>
+    </div>
+  );
+}
+
 /* ---------- Furniture and finishes ---------- */
 function Equipment({ item, current }) {
   const fitout = item.versions.find(([s]) => s === current)?.[2] || item.fitout;
@@ -74,6 +95,7 @@ function Equipment({ item, current }) {
             className="rounded-full border border-border bg-background px-3 py-1.5 text-[14px]">{f}</motion.li>
         ))}
       </ul>
+      <Downloads downloads={item.downloads} className="mt-4 border-t border-border pt-4" />
     </div>
   );
 }
@@ -172,6 +194,7 @@ function App() {
               <h2 className="m-0 mt-7 text-[28px] font-extrabold leading-tight">{item.badge} · {item.title}</h2>
               <p className="m-0 mb-5 mt-2 max-w-[720px] text-muted-foreground">{item.text}</p>
               <EntrancePlan item={item} hot={hot} setHot={setHot} />
+              <Downloads downloads={item.downloads} className="mt-6 rounded-2xl border border-border bg-muted p-4" />
               {altItems.length > 0 && (
                 <>
                   <button type="button" aria-expanded={showAlts} onClick={() => setShowAlts((v) => !v)}
