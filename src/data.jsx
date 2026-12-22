@@ -10,29 +10,30 @@ export function Arc({ cx, cy, r, a1, a2 }) {
 
 
 
-const feelPlan = (art) => [
-  { id: "art", label: art, d: () => <circle cx={735} cy={225} r={26} fill="#b07a4f" stroke="#fff" strokeWidth={2} /> },
-  { id: "sofas", label: "2 curved boucle sofas, one on each side, movable", d: () => (
-    <>{[[590, 270, -20], [880, 285, 25]].map(([x, y, r]) => <g key={x} transform={`rotate(${r} ${x} ${y})`}><rect x={x - 65} y={y - 25} width={130} height={50} rx={25} fill="#e8d3b5" stroke="#b07a4f" strokeWidth={4} /></g>)}</>) },
-  { id: "tables", label: "2 small round side tables", d: () => (<>{[[660, 300], [810, 310]].map(([x, y]) => <circle key={x} cx={x} cy={y} r={13} fill="#c9a77a" stroke="#fff" strokeWidth={2} />)}</>) },
-  { id: "desk", label: "FEEL reception desk, 1.2 m, front left by the column", d: () => <rect x={588} y={486} width={64} height={28} rx={8} fill="#6b5240" transform="rotate(-18 620 500)" /> },
+// FEEL lobby, V layout: art and counter side by side at the back, two curved sofas in a V, four small stools
+const BACK = [715, 203], BACK_R = [848, 245];
+const feelPlan = (artAt, deskAt) => [
+  { id: "art", label: `Carved teak fingerprint on its plinth, about 3 m high, at the back ${artAt === BACK ? "centre" : "right"}`, d: () => (
+    <g transform={`rotate(${artAt === BACK ? -10 : 23} ${artAt[0]} ${artAt[1]})`}><rect x={artAt[0] - 45} y={artAt[1] - 14} width={90} height={28} rx={6} fill="#b07a4f" stroke="#fff" strokeWidth={2} /></g>) },
+  { id: "desk", label: `FEEL reception counter, 1.2 m, at the back ${deskAt === BACK ? "centre" : "right"}`, d: () => (
+    <g transform={`rotate(${deskAt === BACK ? -10 : 23} ${deskAt[0]} ${deskAt[1]})`}><rect x={deskAt[0] - 34} y={deskAt[1] - 18} width={68} height={37} rx={14} fill="#6b5240" stroke="#fff" strokeWidth={2} /></g>) },
+  { id: "sofas", label: "2 curved boucle sofas in a V, 2.4 m each, movable", d: () => (
+    <>{["M565,290 Q572,365 645,402", "M862,298 Q848,370 776,398"].map((d) => <g key={d}><path d={d} fill="none" stroke="#b07a4f" strokeWidth={52} strokeLinecap="round" /><path d={d} fill="none" stroke="#e8d3b5" strokeWidth={44} strokeLinecap="round" /></g>)}</>) },
+  { id: "stools", label: "4 small round teak stools, also used as side tables", d: () => (<>{[[618, 262], [808, 272], [690, 432], [735, 430]].map(([x, y]) => <circle key={x} cx={x} cy={y} r={11} fill="#c9a77a" stroke="#fff" strokeWidth={2} />)}</>) },
 ];
 
 export const SECTIONS = [
   {
     id: "entrance", badge: "1", label: "Entrance", sub: "Lobby",
-    intro: "The FEEL arrival lounge under the canopy, next to the buggy drop-off. Movable furniture at the back, a small reception at the front left, and a sculpture to photograph on arrival. The Kabana door and the stairs on the left stay clear.",
-    ratio: "aspect-[4/3]", before: "img/before.webp?v=15", beforeAlt: "The entrance slab today, empty",
+    intro: "The FEEL arrival lounge under the canopy, next to the buggy drop-off. The counter and the fingerprint stand side by side at the back, two curved sofas form a V that faces them, and four small teak stools go with the sofas. The front stays open, and the Kabana door and the stairs on the left stay clear.",
+    ratio: "aspect-[4/3]", before: "img/before.webp?v=16", beforeAlt: "The entrance slab today, empty",
     items: [
-      { id: "silhouette", badge: "A", label: "Silhouette", title: "FEEL lobby · Silhouette",
-        text: "The FEEL by K-Club welcome. A sliced teak human silhouette stands at the centre as the arrival photo spot, with one curved boucle sofa on each side and a small round table beside each. The 1.2 m reception desk sits at the front left, by the column, so the Kabana door stays clear. All furniture is movable and nothing sits on the open edge where the rain comes in.",
-        versions: [["img/feel/entrance-silhouette.webp?v=15", "Sunset"]], downloads: [["files/FEEL_reception_counter_order_sheet_EN.pdf?v=15", "FEEL reception counter", "Order sheet, PDF, 4 pages"]], plan: feelPlan("Sliced teak silhouette, about 2.7 m") },
-      { id: "fingerprint", badge: "B", label: "Fingerprint", title: "FEEL lobby · Fingerprint",
-        text: "A 3 m fingerprint in carved teak on a plinth engraved THERE IS ONLY ONE YOU, the arrival photo spot. One curved sofa on each side and a round teak FEEL desk at the front left, so the Kabana door stays clear.",
-        versions: [["img/feel/entrance-fingerprint.webp?v=15", "Daylight"]], downloads: [["files/FEEL_reception_counter_order_sheet_EN.pdf?v=15", "FEEL reception counter", "Order sheet, PDF, 4 pages"]], plan: feelPlan("Carved teak fingerprint, about 3 m") },
-      { id: "spiral", badge: "C", label: "Spiral column", title: "FEEL lobby · Spiral column",
-        text: "The same layout with a 3.5 m twisting column of sliced teak on a small round plinth, set at the back of the slab against the planters. Its small footprint leaves plenty of room to walk around.",
-        versions: [["img/feel/entrance-spiral.webp?v=15", "Sunset"]], downloads: [["files/FEEL_reception_counter_order_sheet_EN.pdf?v=15", "FEEL reception counter", "Order sheet, PDF, 4 pages"]], plan: feelPlan("Sliced teak spiral column, about 3.5 m") },
+      { id: "fingerprint", badge: "A", label: "Fingerprint centre", title: "FEEL lobby · Fingerprint centre",
+        text: "Alban's carved teak fingerprint, THERE IS ONLY ONE YOU, at the back in the middle, framed by the two curved sofas. The FEEL counter sits just to its right. Guests walk in, see the fingerprint first, then the counter. All furniture is movable and nothing sits on the open edge where the rain comes in.",
+        versions: [["img/feel/entrance-v-fingerprint.webp?v=16", "Afternoon"]], downloads: [["files/FEEL_reception_counter_order_sheet_EN.pdf?v=16", "FEEL reception counter", "Order sheet, PDF, 4 pages"], ["files/FEEL_curved_sofa_order_sheet_EN.pdf?v=16", "Curved boucle sofa", "Order sheet, PDF, 3 pages"], ["files/FEEL_teak_stool_order_sheet_EN.pdf?v=16", "Round teak stool", "Order sheet, PDF, 2 pages"], ["files/FEEL_order_list_lobby_cocoon.xlsx?v=16", "Order list, lobby and cocoon", "Excel, all items in one file"]], plan: feelPlan(BACK, BACK_R) },
+      { id: "counter", badge: "B", label: "Counter centre", title: "FEEL lobby · Counter centre",
+        text: "The same V of sofas with the FEEL counter at the back in the middle, so the welcome comes first, and the fingerprint just to its right as the photo spot. All furniture is movable and nothing sits on the open edge where the rain comes in.",
+        versions: [["img/feel/entrance-v-counter.webp?v=16", "Afternoon"]], downloads: [["files/FEEL_reception_counter_order_sheet_EN.pdf?v=16", "FEEL reception counter", "Order sheet, PDF, 4 pages"], ["files/FEEL_curved_sofa_order_sheet_EN.pdf?v=16", "Curved boucle sofa", "Order sheet, PDF, 3 pages"], ["files/FEEL_teak_stool_order_sheet_EN.pdf?v=16", "Round teak stool", "Order sheet, PDF, 2 pages"], ["files/FEEL_order_list_lobby_cocoon.xlsx?v=16", "Order list, lobby and cocoon", "Excel, all items in one file"]], plan: feelPlan(BACK_R, BACK) },
     ],
   },
   {
@@ -43,25 +44,25 @@ export const SECTIONS = [
       {
         id: "room1", badge: "1", label: "Consultation", title: "Room 1 · Doctor consultation",
         text: "The doctor's consultation room. A long stone desk with light cane chairs that guests can move and the Janus skin analyser on its end, where the guest sits on a small stool or an exam chair with knees under the table, a screen on the wall, and the shelves used as a retail display of the FEEL product collection.",
-        before: "img/rooms/room1-before.webp?v=15", versions: [["img/rooms/room1-after.webp?v=15", "Stool"], ["img/rooms/room1-after-c.webp?v=15", "Exam chair"]],
-        downloads: [["files/FEEL_exam_chair_production_sheet_EN.pdf?v=15", "FEEL exam chair", "Production sheet, PDF, 4 pages"]],
+        before: "img/rooms/room1-before.webp?v=16", versions: [["img/rooms/room1-after.webp?v=16", "Stool"], ["img/rooms/room1-after-c.webp?v=16", "Exam chair"]],
+        downloads: [["files/FEEL_exam_chair_production_sheet_EN.pdf?v=16", "FEEL exam chair", "Production sheet, PDF, 4 pages"]],
         marker: { x: 7.6, y: 50, n: "01" },
         fitout: ["Long stone desk with the Janus on its end", "Bentwood cane chairs", "Small upholstered stool or swivel exam chair for the Janus", "FEEL product collection on the shelves", "Wall screen", "Alabaster table lamp", "Relief art panel"],
       },
       {
         id: "room2", badge: "2", label: "NeoSkin", title: "Room 2 · Face treatments",
         text: "A face treatment room: a sculpted lounger in the middle, the NeoSkin on a wood trolley beside it, an armchair on a round rug, and the stone basin kept in its corner.",
-        before: "img/rooms/room2-before.webp?v=15", versions: [["img/rooms/room2-after.webp?v=15", "Proposal"]],
+        before: "img/rooms/room2-before.webp?v=16", versions: [["img/rooms/room2-after.webp?v=16", "Proposal"]],
         marker: { x: 16.4, y: 48.1, n: "02" },
         fitout: ["Sculpted treatment lounger", "Wood trolley for the machine", "Therapist stool", "Armchair on a round rug", "2 fluted side tables", "Low wood bench", "Wall shelves", "Relief art panel", "Wood wall sculpture", "FEEL by K-Club sign"],
       },
       {
         id: "room3", badge: "3", label: "Body Sculpt", title: "Room 3 · Body treatments",
         text: "A bright body treatment room: the Body Sculpt machine, a sculpted lounger under a wave relief, one rattan armchair with a small table, and the stone basin left clear in its corner.",
-        before: "img/rooms/room3-before.webp?v=15",
+        before: "img/rooms/room3-before.webp?v=16",
         versions: [
-          ["img/rooms/room3-a.webp?v=15", "Layout A"],
-          ["img/rooms/room3-b.webp?v=15", "Layout B", ["Sculpted treatment lounger", "Therapist stool", "Product shelf", "1 rattan armchair", "Fluted side table", "Wave relief panel", "Palm in a stone pot", "FEEL by K-Club sign"]],
+          ["img/rooms/room3-a.webp?v=16", "Layout A"],
+          ["img/rooms/room3-b.webp?v=16", "Layout B", ["Sculpted treatment lounger", "Therapist stool", "Product shelf", "1 rattan armchair", "Fluted side table", "Wave relief panel", "Palm in a stone pot", "FEEL by K-Club sign"]],
         ],
         marker: { x: 25.3, y: 47.4, n: "03" },
         fitout: ["Sculpted treatment lounger", "Therapist stool", "Product trolley", "1 rattan armchair", "Fluted side table", "Round jute rug", "Wave relief panel", "Wood wall sculpture", "FEEL by K-Club sign"],
@@ -69,7 +70,7 @@ export const SECTIONS = [
       {
         id: "room4", badge: "4", label: "R-Sona", title: "Room 4 · Face and beauty",
         text: "A twin room built around the existing stone counter and shelves: two treatment beds side by side, small wood trolleys, towels and products on the shelves.",
-        before: "img/rooms/room4-before.webp?v=15", versions: [["img/rooms/room4-after.webp?v=15", "Proposal"]],
+        before: "img/rooms/room4-before.webp?v=16", versions: [["img/rooms/room4-after.webp?v=16", "Proposal"]],
         marker: { x: 34.1, y: 48.1, n: "04" },
         fitout: ["2 treatment beds", "3 wood trolleys", "Towels and products on the shelves", "Alabaster lamp", "Plant in a stone vase", "FEEL by K-Club sign"],
       },
@@ -78,17 +79,18 @@ export const SECTIONS = [
   {
     id: "cocoon", badge: "3", label: "Cocoons", sub: "Level 4",
     intro: "The treatment cocoons on Level 4: round wooden domes, one machine per cocoon.",
-    ratio: "aspect-[16/9]", before: "img/cocoon/before.webp?v=15", beforeAlt: "Inside an empty cocoon dome today",
+    ratio: "aspect-[16/9]", before: "img/cocoon/before.webp?v=16", beforeAlt: "Inside an empty cocoon dome today",
     items: [
       {
         id: "pemf", badge: "04", label: "PEMF bed", title: "Cocoon 04 · PEMF bed",
         text: "The PEMF cocoon with the jungle view. Kept very simple: rattan cane on the walls, a light wood floor, a band of white pebbles set into the floor along the wall with a red LED line, two paper floor lamps and a small wood table with incense.",
         versions: [
-          ["img/cocoon/pemf-rattan-a.webp?v=15", "Red glow"],
-          ["img/cocoon/pemf-rattan-b.webp?v=15", "Daylight"],
+          ["img/cocoon/pemf-rattan-a.webp?v=16", "Red glow"],
+          ["img/cocoon/pemf-rattan-b.webp?v=16", "Daylight"],
         ],
         marker: { x: 78.1, y: 32.1, n: "04" },
         fitout: ["Rattan cane on the walls", "Light wood floor", "White pebbles set into the floor", "Red LED line at floor level", "2 paper floor lamps", "Small wood table with incense", "Jungle window"],
+        downloads: [["files/FEEL_PEMF_cocoon_shopping_list_EN.pdf?v=16", "PEMF cocoon fit-out", "Pebble bags, LED, lamps and incense table, PDF, 2 pages"], ["files/FEEL_order_list_lobby_cocoon.xlsx?v=16", "Order list, lobby and cocoon", "Excel, all items in one file"]],
       },
     ],
   },
